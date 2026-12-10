@@ -1,0 +1,499 @@
+{
+  "info": {
+    "_postman_id": "132ad9f5-a81e-4d7a-90c5-348e4a813915",
+    "name": "TMS API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60775214",
+    "_collection_link": "https://go.postman.co/collection/60775214-132ad9f5-a81e-4d7a-90c5-348e4a813915?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Complete Node.js Assignment\",\r\n  \"description\": \"Build a REST API using Express\",\r\n  \"priority\": \"High\",\r\n  \"status\": \"Pending\",\r\n  \"dueDate\": \"2026-12-10\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "New Request",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Complete Node.js Assignment\",\r\n  \"description\": \"Build a REST API using Express\",\r\n  \"priority\": \"High\",\r\n  \"status\": \"Pending\",\r\n  \"dueDate\": \"2026-12-10\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/tasks",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "tasks"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "341"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"155-NplF5dr4hnz9EmWdsaLVzt0wcos\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 10 Dec 2026 03:52:18 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Task created successfully\",\n  \"data\": {\n    \"title\": \"Complete Node.js Assignment\",\n    \"description\": \"Build a REST API using Express\",\n    \"status\": \"Pending\",\n    \"priority\": \"High\",\n    \"dueDate\": \"2026-12-10T00:00:00.000Z\",\n    \"_id\": \"6b1a21c9ac178fb795980ffb\",\n    \"createdAt\": \"2026-12-10T03:51:37.844Z\",\n    \"updatedAt\": \"2026-12-10T03:51:37.844Z\",\n    \"__v\": 0\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET All Tasks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "GET All Tasks",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/tasks",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "tasks"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "1111"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"457-ECaoO8tPlortnj7AReve7L83Poc\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 10 Dec 2026 03:59:14 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": true,\n  \"count\": 4,\n  \"data\": [\n    {\n      \"_id\": \"6b1a21c9ac178fb795980ffb\",\n      \"title\": \"Complete Node.js Assignment\",\n      \"description\": \"Build a REST API using Express\",\n      \"status\": \"Pending\",\n      \"priority\": \"High\",\n      \"dueDate\": \"2026-12-10T00:00:00.000Z\",\n      \"createdAt\": \"2026-12-10T03:51:37.844Z\",\n      \"updatedAt\": \"2026-12-10T03:51:37.844Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b1a1cf1ac178fb795980ffa\",\n      \"title\": \"SheBuilds project\",\n      \"description\": \"have to make run the milestone project 3\",\n      \"status\": \"In Progress\",\n      \"priority\": \"Medium\",\n      \"dueDate\": \"2026-12-10T00:00:00.000Z\",\n      \"createdAt\": \"2026-12-10T03:30:57.616Z\",\n      \"updatedAt\": \"2026-12-10T03:30:57.616Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b1a1caeac178fb795980ff9\",\n      \"title\": \"event report\",\n      \"description\": \"event for 1st years\",\n      \"status\": \"Pending\",\n      \"priority\": \"Low\",\n      \"dueDate\": \"2026-12-10T00:00:00.000Z\",\n      \"createdAt\": \"2026-12-10T03:29:50.607Z\",\n      \"updatedAt\": \"2026-12-10T03:29:50.607Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b1a1c82ac178fb795980ff8\",\n      \"title\": \"resume creation\",\n      \"description\": \"removed few changes\",\n      \"status\": \"Pending\",\n      \"priority\": \"High\",\n      \"dueDate\": \"2026-12-09T00:00:00.000Z\",\n      \"createdAt\": \"2026-12-10T03:29:06.789Z\",\n      \"updatedAt\": \"2026-12-10T03:29:06.789Z\",\n      \"__v\": 0\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET Single Task",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks/6b1a21c9ac178fb795980ffb",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks",
+            "6b1a21c9ac178fb795980ffb"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Task",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"status\": \"Completed\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/tasks/6b1a21c9ac178fb795980ffb",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks",
+            "6b1a21c9ac178fb795980ffb"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Filter, Search, Sort & Stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks?status=Pending",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "Pending"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Filter, Search, Sort & Stats",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/tasks?status=Pending",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "Pending"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "545"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"221-kT2Flkjr9zul7ye7/U2rzqtlOH8\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 10 Dec 2026 04:47:26 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": true,\n  \"count\": 2,\n  \"data\": [\n    {\n      \"_id\": \"6b1a1caeac178fb795980ff9\",\n      \"title\": \"event report\",\n      \"description\": \"event for 1st years\",\n      \"status\": \"Pending\",\n      \"priority\": \"Low\",\n      \"dueDate\": \"2026-12-10T00:00:00.000Z\",\n      \"createdAt\": \"2026-12-10T03:29:50.607Z\",\n      \"updatedAt\": \"2026-12-10T03:29:50.607Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b1a1c82ac178fb795980ff8\",\n      \"title\": \"resume creation\",\n      \"description\": \"removed few changes\",\n      \"status\": \"Pending\",\n      \"priority\": \"High\",\n      \"dueDate\": \"2026-12-09T00:00:00.000Z\",\n      \"createdAt\": \"2026-12-10T03:29:06.789Z\",\n      \"updatedAt\": \"2026-12-10T03:29:06.789Z\",\n      \"__v\": 0\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "filter by priority",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks?priority=High",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks"
+          ],
+          "query": [
+            {
+              "key": "priority",
+              "value": "High"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search by Title",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks?search=Assignment",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks"
+          ],
+          "query": [
+            {
+              "key": "search",
+              "value": "Assignment"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sort Tasks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks?sort=latest",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks"
+          ],
+          "query": [
+            {
+              "key": "sort",
+              "value": "latest"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Task Statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks/stats",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks",
+            "stats"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Missing Title Error",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid Task ID Error",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks/12345",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks",
+            "12345"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a Task",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks/6b1a21c9ac178fb795980ffb",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks",
+            "6b1a21c9ac178fb795980ffb"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

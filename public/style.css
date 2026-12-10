@@ -1,0 +1,283 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f5f6f2;
+    color: #1e2420;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.2rem;
+}
+
+.header {
+    border-bottom: 1px solid #dce2d6;
+    padding: 1.2rem 0;
+    margin-bottom: 1.5rem;
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #2d6a4f;
+}
+
+h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.dot {
+    color: #2d6a4f;
+}
+
+.live-badge {
+    background: #d8f3dc;
+    color: #1b4332;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+}
+
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-box {
+    background: #ffffff;
+    border: 1px solid #dce2d6;
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.stat-box span {
+    font-size: 0.8rem;
+    color: #6b756e;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.stat-box strong {
+    display: block;
+    font-size: 1.75rem;
+    margin-top: 0.2rem;
+}
+
+.amber {
+    color: #b45309;
+}
+
+.slate {
+    color: #334155;
+}
+
+.sage {
+    color: #2d6a4f;
+}
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #dce2d6;
+    border-radius: 12px;
+    padding: 1.25rem;
+}
+
+h2 {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0.75rem 0 0.3rem;
+    color: #4a544d;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #dce2d6;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    background: #fcfdfb;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2d6a4f;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.error-text {
+    color: #b93815;
+    font-size: 0.84rem;
+    min-height: 1.2rem;
+    margin: 0.4rem 0;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 0.68rem;
+    background: #2d6a4f;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #1b4332;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.task-item {
+    border: 1px solid #dce2d6;
+    border-radius: 10px;
+    padding: 0.95rem 1rem;
+    background: #fcfdfb;
+}
+
+.task-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.task-head h3 {
+    font-size: 1rem;
+}
+
+.task-head h3.done {
+    text-decoration: line-through;
+    color: #78827b;
+}
+
+.pill {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+}
+
+.High {
+    background: #fee2e2;
+    color: #b93815;
+}
+
+.Medium {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.Low {
+    background: #d8f3dc;
+    color: #1b4332;
+}
+
+.task-desc {
+    font-size: 0.88rem;
+    color: #525c55;
+    margin: 0.35rem 0;
+}
+
+.task-due {
+    font-size: 0.78rem;
+    color: #78827b;
+}
+
+.task-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.7rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid #ebeee7;
+}
+
+.task-foot select {
+    width: auto;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.82rem;
+}
+
+.del-btn {
+    background: transparent;
+    border: 1px solid #dce2d6;
+    color: #b93815;
+    padding: 0.35rem 0.7rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.del-btn:hover {
+    background: #fee2e2;
+}
+
+@media (min-width: 720px) {
+    .stats-row {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .filters {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+    }
+}
+
+@media (min-width: 920px) {
+    .grid-layout {
+        grid-template-columns: 340px 1fr;
+        align-items: start;
+    }
+}

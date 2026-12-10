@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fieldwork &bull; Task Manager</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-row">
+            <div>
+                <span class="tag">NODE &bull; EXPRESS &bull; MONGODB</span>
+                <h1>Fieldwork<span class="dot">.</span></h1>
+            </div>
+            <span class="live-badge">Database Connected</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="stats-row">
+            <div class="stat-box"><span>Total</span><strong id="stat-total">0</strong></div>
+            <div class="stat-box"><span>Pending</span><strong id="stat-pending" class="amber">0</strong></div>
+            <div class="stat-box"><span>In Progress</span><strong id="stat-progress" class="slate">0</strong></div>
+            <div class="stat-box"><span>Completed</span><strong id="stat-completed" class="sage">0</strong></div>
+        </section>
+
+        <div class="grid-layout">
+            <section class="card">
+                <h2>Create Task</h2>
+                <form id="task-form">
+                    <label for="title">Title *</label>
+                    <input type="text" id="title" placeholder="e.g., Complete Node.js Assignment" required />
+
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="2" placeholder="Optional task details..."></textarea>
+
+                    <div class="two-col">
+                        <div>
+                            <label for="priority">Priority</label>
+                            <select id="priority">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="status">Status</label>
+                            <select id="status">
+                                <option value="Pending" selected>Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <label for="dueDate">Due Date</label>
+                    <input type="date" id="dueDate" />
+
+                    <p id="error-text" class="error-text"></p>
+                    <button type="submit" class="btn-primary">Add Task</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <div class="filters">
+                    <input type="search" id="search" placeholder="Search by title..." />
+                    <select id="filter-status">
+                        <option value="">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                    <select id="filter-priority">
+                        <option value="">All Priority</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                    <select id="sort">
+                        <option value="latest">Latest</option>
+                        <option value="oldest">Oldest</option>
+                        <option value="dueDate">Due Date</option>
+                    </select>
+                </div>
+
+                <div id="tasks-container" class="task-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
