@@ -49,7 +49,7 @@ A full-stack Task Management System REST API and web interface built with Node.j
 ![POST Task](<Screenshot 2026-12-10 104343-1.png>) ![POST Task](<Screenshot 2026-12-10 104612-1.png>) ![POST Task](<Screenshot 2026-12-10 104632-1.png>) ![POST Task](<Screenshot 2026-12-10 104657-1.png>) ![POST Task](<Screenshot 2026-12-10 105407-1.png>)
 
 ## Deployment
-- **Live Render URL:** *(Update after deploying on Render)*
+- **Live Render URL:** https://task-management-system-qudc.onrender.com
 
 ## AI Usage Note
 AI assistance was used for initial code scaffolding, styling refinements, and step-by-step troubleshooting. Database schemas, controllers, routes, API responses, and deployment behavior were tested and verified.
