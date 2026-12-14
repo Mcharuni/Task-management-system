@@ -4,92 +4,284 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fieldwork &bull; Task Manager</title>
+    <title>Karya Manager · Smart Task Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-    <header class="header">
-        <div class="container header-row">
-            <div>
-                <span class="tag">NODE &bull; EXPRESS &bull; MONGODB</span>
-                <h1>Fieldwork<span class="dot">.</span></h1>
-            </div>
-            <span class="live-badge">Database Connected</span>
-        </div>
-    </header>
+    <!-- Interactive Cursor Spotlight Layer -->
+    <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
 
-    <main class="container">
-        <section class="stats-row">
-            <div class="stat-box"><span>Total</span><strong id="stat-total">0</strong></div>
-            <div class="stat-box"><span>Pending</span><strong id="stat-pending" class="amber">0</strong></div>
-            <div class="stat-box"><span>In Progress</span><strong id="stat-progress" class="slate">0</strong></div>
-            <div class="stat-box"><span>Completed</span><strong id="stat-completed" class="sage">0</strong></div>
+    <div class="app-shell">
+        <!-- Top Editorial Header -->
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">K</div>
+                <div>
+                    <span class="eyebrow">Node.js · Express · MongoDB Atlas</span>
+                    <h1>Karya Manager</h1>
+                </div>
+            </div>
+
+            <div class="topbar-meta">
+                <span id="todayDate" class="date-chip"></span>
+                <div id="dbStatus" class="status-pill checking">
+                    <span class="pulse-dot"></span>
+                    <span class="status-text">Connecting Atlas...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Strip + Completion Velocity -->
+        <section class="overview-band" aria-label="Task Overview">
+            <div class="stats-grid">
+                <button type="button" class="stat-card interactive-surface active" data-quick-filter="all">
+                    <span class="stat-label">Total Tasks</span>
+                    <strong id="statTotal" class="stat-value">0</strong>
+                </button>
+                <button type="button" class="stat-card interactive-surface" data-quick-filter="Pending">
+                    <span class="stat-label">Pending</span>
+                    <strong id="statPending" class="stat-value amber">0</strong>
+                </button>
+                <button type="button" class="stat-card interactive-surface" data-quick-filter="In Progress">
+                    <span class="stat-label">In Progress</span>
+                    <strong id="statProgress" class="stat-value forest">0</strong>
+                </button>
+                <button type="button" class="stat-card interactive-surface" data-quick-filter="Completed">
+                    <span class="stat-label">Completed</span>
+                    <strong id="statCompleted" class="stat-value sage">0</strong>
+                </button>
+                <button type="button" class="stat-card interactive-surface" data-quick-filter="overdue">
+                    <span class="stat-label">Overdue</span>
+                    <strong id="statOverdue" class="stat-value terracotta">0</strong>
+                </button>
+            </div>
+
+            <div class="progress-card interactive-surface">
+                <div class="progress-head">
+                    <span>Completion Velocity</span>
+                    <strong id="completionPercent">0%</strong>
+                </div>
+                <div class="progress-track">
+                    <div id="completionFill" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <span id="autoSyncNote" class="sync-note">Auto-priority & status sync active</span>
+            </div>
         </section>
 
-        <div class="grid-layout">
-            <section class="card">
-                <h2>Create Task</h2>
-                <form id="task-form">
-                    <label for="title">Title *</label>
-                    <input type="text" id="title" placeholder="e.g., Complete Node.js Assignment" required />
+        <!-- Main Split Workspace -->
+        <main class="workspace">
+            <!-- Left Column: Create Task Form -->
+            <aside class="composer-panel interactive-surface">
+                <div class="panel-header">
+                    <h2>Create Task</h2>
+                    <p>Priority auto-adapts from End Date & task size unless chosen manually.</p>
+                </div>
 
-                    <label for="description">Description</label>
-                    <textarea id="description" rows="2" placeholder="Optional task details..."></textarea>
+                <form id="taskForm" class="task-form" novalidate>
+                    <div class="field">
+                        <label for="title">Task Title <span class="req">*</span></label>
+                        <input type="text" id="title" name="title"
+                            placeholder="e.g., Deploy full-stack project on Render" required />
+                    </div>
 
-                    <div class="two-col">
-                        <div>
-                            <label for="priority">Priority</label>
-                            <select id="priority">
-                                <option value="Low">Low</option>
-                                <option value="Medium" selected>Medium</option>
-                                <option value="High">High</option>
+                    <div class="field">
+                        <label for="description">Notes & Scope <span class="opt">(Optional)</span></label>
+                        <textarea id="description" name="description" rows="3"
+                            placeholder="Add acceptance criteria, links, or notes..."></textarea>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="category">Category</label>
+                            <select id="category" name="category">
+                                <option value="Work" selected>Work</option>
+                                <option value="Study">Study</option>
+                                <option value="Personal">Personal</option>
+                                <option value="Health">Health</option>
                             </select>
                         </div>
-                        <div>
-                            <label for="status">Status</label>
-                            <select id="status">
+
+                        <div class="field">
+                            <label for="taskSize">Task Scale</label>
+                            <select id="taskSize" name="taskSize">
+                                <option value="Auto" selected>Auto-Detect Size</option>
+                                <option value="Small">Small (Quick Task)</option>
+                                <option value="Medium">Medium (Standard)</option>
+                                <option value="Large">Large (Big Deliverable)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="priority">Priority</label>
+                            <select id="priority" name="priority">
+                                <option value="Auto" selected>Auto (Smart)</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="dueDate">End Date <span class="opt">(Optional)</span></label>
+                            <input type="date" id="dueDate" name="dueDate" />
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="status">Initial Status</label>
+                            <select id="status" name="status">
                                 <option value="Pending" selected>Pending</option>
                                 <option value="In Progress">In Progress</option>
                                 <option value="Completed">Completed</option>
                             </select>
                         </div>
+
+                        <div class="field">
+                            <label>Smart Priority Preview</label>
+                            <div id="priorityPreview" class="smart-preview badge-priority-Medium">
+                                Medium · Standard
+                            </div>
+                        </div>
                     </div>
 
-                    <label for="dueDate">Due Date</label>
-                    <input type="date" id="dueDate" />
-
-                    <p id="error-text" class="error-text"></p>
-                    <button type="submit" class="btn-primary">Add Task</button>
+                    <button type="submit" class="btn-primary magnetic-btn">
+                        <span>+ Create Task</span>
+                    </button>
                 </form>
-            </section>
+            </aside>
 
-            <section class="card">
-                <div class="filters">
-                    <input type="search" id="search" placeholder="Search by title..." />
-                    <select id="filter-status">
-                        <option value="">All Status</option>
+            <!-- Right Column: Interactive Task Stream -->
+            <section class="board-panel">
+                <!-- Category Pills -->
+                <div class="category-bar" role="group" aria-label="Filter by category">
+                    <button type="button" class="cat-pill active" data-category="All">All Categories</button>
+                    <button type="button" class="cat-pill" data-category="Work">Work</button>
+                    <button type="button" class="cat-pill" data-category="Study">Study</button>
+                    <button type="button" class="cat-pill" data-category="Personal">Personal</button>
+                    <button type="button" class="cat-pill" data-category="Health">Health</button>
+                </div>
+
+                <!-- Search, Status, Priority & Sort Controls -->
+                <div class="toolbar">
+                    <div class="search-wrap">
+                        <input type="search" id="searchInput" placeholder="Search title or notes..."
+                            aria-label="Search tasks" />
+                    </div>
+
+                    <select id="filterStatus" aria-label="Filter by status">
+                        <option value="All">All Statuses</option>
                         <option value="Pending">Pending</option>
                         <option value="In Progress">In Progress</option>
                         <option value="Completed">Completed</option>
                     </select>
-                    <select id="filter-priority">
-                        <option value="">All Priority</option>
-                        <option value="High">High</option>
-                        <option value="Medium">Medium</option>
-                        <option value="Low">Low</option>
+
+                    <select id="filterPriority" aria-label="Filter by priority">
+                        <option value="All">All Priorities</option>
+                        <option value="High">High Priority</option>
+                        <option value="Medium">Medium Priority</option>
+                        <option value="Low">Low Priority</option>
                     </select>
-                    <select id="sort">
-                        <option value="latest">Latest</option>
-                        <option value="oldest">Oldest</option>
-                        <option value="dueDate">Due Date</option>
+
+                    <select id="sortTasks" aria-label="Sort tasks">
+                        <option value="latest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="dueDate">End Date (Earliest)</option>
+                        <option value="priority">Priority (High to Low)</option>
                     </select>
+
+                    <button type="button" id="resetFiltersBtn" class="btn-ghost"
+                        title="Reset all filters">Reset</button>
                 </div>
 
-                <div id="tasks-container" class="task-list"></div>
+                <div class="list-meta">
+                    <span id="visibleCount">Showing 0 tasks</span>
+                    <span class="hint-text">Check box to complete · Click status badge to cycle</span>
+                </div>
+
+                <!-- Dynamic Task Cards Container -->
+                <div id="taskList" class="task-list" aria-live="polite"></div>
             </section>
+        </main>
+    </div>
+
+    <!-- Interactive Edit Task Modal -->
+    <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="editModalTitle">Edit Task</h3>
+                <button type="button" id="closeModalBtn" class="icon-btn" aria-label="Close modal">✕</button>
+            </div>
+
+            <form id="editForm" class="task-form">
+                <input type="hidden" id="editTaskId" />
+
+                <div class="field">
+                    <label for="editTitle">Task Title <span class="req">*</span></label>
+                    <input type="text" id="editTitle" required />
+                </div>
+
+                <div class="field">
+                    <label for="editDescription">Notes & Scope <span class="opt">(Optional)</span></label>
+                    <textarea id="editDescription" rows="3"></textarea>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="editCategory">Category</label>
+                        <select id="editCategory">
+                            <option value="Work">Work</option>
+                            <option value="Study">Study</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Health">Health</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="editPriority">Priority</label>
+                        <select id="editPriority">
+                            <option value="Auto">Auto (Recalculate)</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="editStatus">Status</label>
+                        <select id="editStatus">
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="editDueDate">End Date <span class="opt">(Optional)</span></label>
+                        <input type="date" id="editDueDate" />
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelEditBtn" class="btn-ghost">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
         </div>
-    </main>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
     <script src="app.js"></script>
 </body>

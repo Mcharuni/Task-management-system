@@ -12,6 +12,11 @@ const taskSchema = new mongoose.Schema(
             trim: true,
             default: "",
         },
+        category: {
+            type: String,
+            enum: ["Work", "Study", "Personal", "Health"],
+            default: "Work",
+        },
         status: {
             type: String,
             enum: ["Pending", "In Progress", "Completed"],
